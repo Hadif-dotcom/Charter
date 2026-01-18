@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualization with Chart.js - W3.5 Activity 7</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-bar">
+                <div>
+                    <h1>📊 Data Visualization Dashboard</h1>
+                    <p>Transforming API data into beautiful charts with Chart.js</p>
+                </div>
+                <div class="theme-controls">
+                    <button id="themeToggle" class="btn btn-secondary" aria-label="Toggle color theme">Toggle Theme</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <nav>
+                    <h2 class="sidebar-title">Categories</h2>
+                    <ul id="categorySidebar" class="sidebar-list">
+                        <li><button class="sidebar-link active" data-category="All">All</button></li>
+                        <li><button class="sidebar-link" data-category="Weather">Weather</button></li>
+                        <li><button class="sidebar-link" data-category="Finance">Finance</button></li>
+                        <li><button class="sidebar-link" data-category="Users & System">Users & System</button></li>
+                        <li><button class="sidebar-link" data-category="Horticulture">Horticulture</button></li>
+                        <li><button class="sidebar-link" data-category="Others">Others</button></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main class="main">
+        <div class="controls">
+            <button id="loadWeatherData" class="btn btn-primary">Load Weather Data</button>
+            <button id="loadStockData" class="btn btn-accent">Load Stock Data</button>
+            <button id="loadUserData" class="btn btn-secondary">Load User Data</button>
+            <button id="clearCharts" class="btn btn-danger">Clear All Charts</button>
+            <label class="control-label">
+                City:
+                <select id="citySelect" class="select">
+                    <option value="Sample City" selected>Sample City</option>
+                    <option value="London">London</option>
+                    <option value="New York">New York</option>
+                    <option value="Tokyo">Tokyo</option>
+                    <option value="Sydney">Sydney</option>
+                </select>
+            </label>
+            <label class="control-label" style="margin-left:12px;">
+                New category:
+                <input id="newCategoryName" class="input" type="text" placeholder="Enter name" />
+            </label>
+            <button id="addCategoryBtn" class="btn btn-secondary" style="margin-left:6px;">Add</button>
+        </div>
+
+        <div class="status" id="status">
+            <span class="status-indicator">Ready</span>
+            <span style="margin-left:12px;">Current city: <strong id="currentCity">Sample City</strong></span>
+        </div>
+
+        <div class="charts-grid">
+            <section id="category-weather">
+                <h2>Weather</h2>
+                <div class="charts-grid" id="category-weather-grid">
+                    <div class="chart-container" id="weather-container" data-categories="Weather">
+                        <h3>🌡️ Weather Trends</h3>
+                        <canvas id="weatherChart"></canvas>
+                        <div class="chart-info">
+                            <small>Temperature and humidity over the past week</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="category-finance">
+                <h2>Finance</h2>
+                <div class="charts-grid" id="category-finance-grid">
+                    <div class="chart-container" id="stock-container" data-categories="Finance">
+                        <h3>📈 Stock Prices</h3>
+                        <canvas id="stockChart"></canvas>
+                        <div class="chart-info">
+                            <small>Company price comparison</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="category-users">
+                <h2>Users & System</h2>
+                <div class="charts-grid" id="category-users-grid">
+                    <div class="chart-container" id="user-container" data-categories="Users & System">
+                        <h3>👥 User Demographics</h3>
+                        <canvas id="userChart"></canvas>
+                        <div class="chart-info">
+                            <small>Device distribution</small>
+                        </div>
+                    </div>
+                    <div class="chart-container" id="performance-container" data-categories="Users & System">
+                        <h3>⚙️ System Performance</h3>
+                        <canvas id="performanceChart"></canvas>
+                        <div class="chart-info">
+                            <small>Key metrics snapshot</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="category-horticulture">
+                <h2>Horticulture</h2>
+                <div class="charts-grid" id="category-horticulture-grid">
+                    <div class="chart-container" id="coldstrat-container" data-categories="Horticulture">
+                        <h3>🧊 Cold Stratification Periods</h3>
+                        <canvas id="coldStratChart"></canvas>
+                        <div class="chart-info">
+                            <small>Weeks required for seed cold stratification</small>
+                        </div>
+                    </div>
+                    <div class="chart-container" id="harvest-container" data-categories="Horticulture">
+                        <h3>⏳ Days before Harvest</h3>
+                        <canvas id="daysBeforeHarvestChart"></canvas>
+                        <div class="chart-info">
+                            <small>Time to harvest expressed in weeks</small>
+                        </div>
+                    </div>
+                    <div class="chart-container" id="optimumtemp-container" data-categories="Horticulture,Weather">
+                        <h3>🌡️ Optimum Temp</h3>
+                        <canvas id="optimumTempChart"></canvas>
+                        <div class="chart-info">
+                            <small>Approximate optimal growth temperature (°C)</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="category-others">
+                <h2>Others</h2>
+                <div class="charts-grid" id="category-others-grid"></div>
+            </section>
+        </div>
+        <div>
+            <button id="addChartBtn" class="btn btn-success" aria-label="Add chart">+</button>
+        </div>
+        <div class="data-preview">
+            <h3>📋 Raw Data Preview</h3>
+            <pre id="dataPreview">Click a button above to load and visualize data...</pre>
+        </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
